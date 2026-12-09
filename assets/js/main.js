@@ -188,8 +188,8 @@
 
   // keep the floating button out of the way of the footer
   ScrollTrigger.create({
-    trigger: ".footer__cols",
-    start: "top bottom",
+    trigger: ".footer",
+    start: "top 75%",
     refreshPriority: -1,
     onEnter: () => $(".float-wa").classList.add("is-away"),
     onLeaveBack: () => $(".float-wa").classList.remove("is-away"),
@@ -370,10 +370,14 @@
   const heroImg = $(".hero__media img");
 
   function archGeom() {
-    const mobile = window.innerWidth < 900;
-    const w = mobile ? 0.62 : 0.25;
+    const W = window.innerWidth, H = window.innerHeight;
+    let w, top, bottom;
+    if (H < 520 && W > H) { w = 0.22; top = 16; bottom = 6; }          // phone held sideways
+    else if (W < 900) { w = 0.62; top = 38; bottom = W <= 420 ? 25 : 17; } // phones and portrait tablets
+    else if (W <= 1200) { w = 0.25; top = 18; bottom = 16; }            // small laptops, landscape tablets
+    else { w = 0.25; top = 18; bottom = 10; }                           // desktop
     const side = Math.round(((1 - w) / 2) * 1000) / 10;
-    return { side, top: mobile ? 38 : 18, bottom: mobile ? 17 : 10, r: Math.round((window.innerWidth * w) / 2) };
+    return { side, top, bottom, r: Math.round((W * w) / 2) };
   }
   const archClip = () => { const a = archGeom(); return "inset(" + a.top + "% " + a.side + "% " + a.bottom + "% " + a.side + "% round " + a.r + "px " + a.r + "px 0px 0px)"; };
   const closedClip = () => { const a = archGeom(); return "inset(" + (100 - a.bottom) + "% " + a.side + "% " + a.bottom + "% " + a.side + "% round " + a.r + "px " + a.r + "px 0px 0px)"; };
